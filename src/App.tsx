@@ -9,6 +9,7 @@ import CreateAccount from './create-account'
 import UpdatePassword from './update-password'
 import {Routes, Route} from 'react-router'
 import ProtectedRoute from './protected-routes'
+import ChangePassword from './change-password'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -19,6 +20,7 @@ function App() {
     <Route path="/forgot-password" element={<ForgotPassword/>}/>
     <Route path="/create-account" element={<CreateAccount/>}/>
     <Route path="/update-password" element={<UpdatePassword />} />
+    <Route path="/change-password" element={<ChangePassword/>}/>
   </Routes>
   )
   /*switch (window.location.pathname){
