@@ -1,10 +1,11 @@
-import { Route, Routes } from 'react-router'
+import { Link, Route, Routes } from 'react-router'
 import './App.css'
 import ChangePassword from './change-password'
 import CreateAccount from './create-account'
 import ForgotPassword from './forgot-password'
 import Login from './login'
 import PortalLayout from './portal-layout'
+import ProjectDetails from './project-details'
 import ProtectedRoute from './protected-routes'
 import UpdatePassword from './update-password'
 
@@ -17,7 +18,13 @@ function App() {
       <Route path="/create-account" element={<CreateAccount />} />
       <Route path="/update-password" element={<UpdatePassword />} />
       <Route element={<ProtectedRoute><PortalLayout /></ProtectedRoute>}>
-        <Route path="/dashboard" element={<h1>Dashboard</h1>} />
+        <Route path="/dashboard" element={
+          <>
+          <h1>Dashboard</h1>
+          <Link to="/projects/1">Barriers to Preventive Care in Connecticut</Link>
+          </>
+        } />
+        <Route path="/projects/:projectId" element={<ProjectDetails />} />
         <Route path="/change-password" element={<ChangePassword />} />
       </Route>
     </Routes>
