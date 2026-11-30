@@ -4,7 +4,7 @@ import jumbotronBackground from './assets/quinnipaic.jpeg'
 import logo from './assets/QuinnipiacLogo.jpg'
 import { supabase } from './supaClient'
 
-function update_password () { 
+function UpdatePassword () {
     const [password, setPassword] = useState('');
     const [confirm, confirmPassword] = useState('');
     const [error, setError] = useState('')
@@ -52,4 +52,4 @@ function update_password () {
     )
 }
 
-export default update_password;
+export default UpdatePassword;

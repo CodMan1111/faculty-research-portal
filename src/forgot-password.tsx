@@ -2,7 +2,7 @@ import jumbotronBackground from './assets/quinnipaic.jpeg'
 import logo from './assets/QuinnipiacLogo.jpg'
 import {supabase} from './supaClient'
 import {useState} from 'react'
-import {Navigate, useNavigate} from 'react-router'
+import {useNavigate} from 'react-router'
 
 function Forgot_password () { 
     const [email, setEmail] = useState('');

@@ -1,34 +1,27 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Route, Routes } from 'react-router'
 import './App.css'
+import ChangePassword from './change-password'
+import CreateAccount from './create-account'
 import ForgotPassword from './forgot-password'
 import Login from './login'
-import CreateAccount from './create-account'
-import UpdatePassword from './update-password'
-import {Routes, Route} from 'react-router'
+import PortalLayout from './portal-layout'
 import ProtectedRoute from './protected-routes'
-import ChangePassword from './change-password'
+import UpdatePassword from './update-password'
 
 function App() {
-  const [count, setCount] = useState(0)
   return (
-  <Routes> 
-    <Route path="/" element={<Login/>}/>
-    <Route path="/login" element={<Login/>}> </Route> 
-    <Route path="/forgot-password" element={<ForgotPassword/>}/>
-    <Route path="/create-account" element={<CreateAccount/>}/>
-    <Route path="/update-password" element={<UpdatePassword />} />
-    <Route path="/change-password" element={<ChangePassword/>}/>
-  </Routes>
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/create-account" element={<CreateAccount />} />
+      <Route path="/update-password" element={<UpdatePassword />} />
+      <Route element={<ProtectedRoute><PortalLayout /></ProtectedRoute>}>
+        <Route path="/dashboard" element={<h1>Dashboard</h1>} />
+        <Route path="/change-password" element={<ChangePassword />} />
+      </Route>
+    </Routes>
   )
-  /*switch (window.location.pathname){
-    case '/forgot-password':
-      return <ForgotPassword/>
-    default: 
-    return <Login></Login>
-  } */
 }
 
 export default App
