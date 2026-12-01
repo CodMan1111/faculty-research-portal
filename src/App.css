@@ -11,7 +11,6 @@
   &:hover {
     border-color: var(--accent-border);
   }
-
   &:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -43,8 +42,8 @@
     z-index: 1;
     top: 34px;
     height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg)
-      rotateY(39deg) scale(1.4);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
   }
 
   .vite {
@@ -52,8 +51,8 @@
     top: 107px;
     height: 26px;
     width: auto;
-    transform: perspective(2000px) rotateZ(300deg)
-      rotateX(40deg) scale(0.8);
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
   }
 }
 
@@ -79,7 +78,6 @@
   & > div {
     flex: 1 1 0;
     padding: 32px;
-
     @media (max-width: 1024px) {
       padding: 24px 20px;
     }
@@ -132,7 +130,6 @@
     &:hover {
       box-shadow: var(--shadow);
     }
-
     .button-icon {
       height: 18px;
       width: 18px;
@@ -159,7 +156,6 @@
 #spacer {
   height: 88px;
   border-top: 1px solid var(--border);
-
   @media (max-width: 1024px) {
     height: 48px;
   }
@@ -181,7 +177,6 @@
     left: 0;
     border-left-color: var(--border);
   }
-
   &::after {
     right: 0;
     border-right-color: var(--border);
@@ -210,18 +205,15 @@
   background: rgba(255, 255, 255, 0.92);
   border-radius: 8px;
 }
-
 .login-card {
   display: flex;
   flex-direction: column;
-  place-items: center;
+  place-items:center;
 }
-
-.image {
+.image { 
   margin: 10px;
 }
-
-.forgot-form {
+.forgot-form { 
   display: flex;
   flex-direction: column;
   width: min(400px, calc(100% - 32px));
@@ -230,16 +222,93 @@
   background: rgba(255, 255, 255, 0.92);
   border-radius: 8px;
 }
-
 .forgot-card {
   display: flex;
   flex-direction: column;
-  place-items: center;
+  place-items:center;
 }
-
-.btn {
+.btn { 
   margin: 10px;
 }
+
+.portal-header {
+  background: #10264a;
+  color: #fff;
+  border-bottom: 3px solid #f2c75c;
+  text-align: left;
+}
+
+.portal-header-inner,
+.portal-content {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.portal-header-inner,
+.portal-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.portal-header-inner {
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.portal-brand {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.portal-nav {
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.portal-nav a,
+.portal-nav button {
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.portal-nav button {
+  border: 1px solid currentColor;
+  background: transparent;
+}
+
+.portal-nav button:disabled {
+  opacity: 0.65;
+}
+
+.portal-nav a:hover,
+.portal-nav a[aria-current='page'],
+.portal-nav button:hover:not(:disabled) {
+  background: #28466f;
+}
+
+.portal-header :focus-visible {
+  outline: 2px solid #f2c75c;
+  outline-offset: 2px;
+}
+
+.portal-content {
+  flex: 1;
+  padding-block: 1.5rem;
+  text-align: left;
+}
+
+.portal-content .login-jumbotron {
+  min-height: auto;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
 
 /* Responsive styling */
 

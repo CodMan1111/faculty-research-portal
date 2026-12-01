@@ -56,7 +56,7 @@ function ChangePassword () {
     }
 
     return (
-        <main className="login-jumbotron" style={{ backgroundImage: `url(${jumbotronBackground})` }}>
+        <section className="login-jumbotron" style={{ backgroundImage: `url(${jumbotronBackground})` }}>
             <form className="login-form" onSubmit={handleSubmit}>
                 <div className="login-card">
                     <h1>Change Password</h1>
@@ -81,7 +81,7 @@ function ChangePassword () {
                 </button>
                 <img src={logo} className="image" alt="Quinnipiac University" />
             </form>
-        </main>
+        </section>
     );
 }
 

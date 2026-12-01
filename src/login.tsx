@@ -1,8 +1,6 @@
 import {useState} from 'react'
 import logo from './assets/QuinnipiacLogo.jpg'
 import jumbotronBackground from './assets/quinnipaic.jpeg'
-import Button from 'react-bootstrap/Button'
-import forgot from './forgot-password'
 import {Link, useNavigate} from 'react-router'
 import {supabase} from './supaClient'
 
@@ -25,7 +23,7 @@ function Login () {
             setError(error.message);
         } 
         else { 
-             navigate('/');
+             navigate('/dashboard', { replace: true });
         }
     }
     return (
