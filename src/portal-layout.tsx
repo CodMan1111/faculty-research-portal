@@ -53,6 +53,8 @@ export default function PortalLayout() {
           <nav className="portal-nav" aria-label="Portal navigation">
             <NavLink to="/dashboard" end>Dashboard</NavLink>
             <NavLink to="/projects" end>Browse Projects</NavLink>
+            <NavLink to="/bookmarks">My Bookmarks</NavLink>
+            <NavLink to="/profile">My Profile</NavLink>
             {isFaculty && (
               <NavLink className="portal-create-project" to="/projects/new">
                 Create project

@@ -1,4 +1,4 @@
-import Profile from './profile'
+import ProfilePage from './profile'
 import Bookmarks from './bookmarks'
 import { Route, Routes } from 'react-router'
 import './App.css'
@@ -25,41 +25,14 @@ function App() {
       <Route element={<ProtectedRoute><PortalLayout /></ProtectedRoute>}>
         {/* Book marks in the dashboard page */}
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/bookmarks" element={<Bookmarks />} />
+        <Route path="/profile" element={<ProfilePage />} />
         <Route path="/projects" element={<BrowseProjects />} />
         <Route path="/projects/new" element={<ProjectForm />} />
         <Route path="/projects/:projectId/edit" element={<ProjectForm />} />
         <Route path="/projects/:projectId" element={<ProjectDetails />} />
         <Route path="/change-password" element={<ChangePassword />} />
       </Route>
-      {import.meta.env.DEV && (
-        <Route
-          path="/profile-preview"
-          element={
-            <Profile
-              role="faculty"
-              initialProfile={{}}
-              onSave={async () => {
-                throw new Error('Preview only');
-              }}
-            />
-          }
-        />
-      )}
-
-      {import.meta.env.DEV && (
-        <Route
-          path="/bookmarks-preview"
-          element={
-            <Bookmarks
-              initialBookmarks={[
-                { id: 1, title: 'Sample Research Project 1' },
-                { id: 2, title: 'Sample Research Project 2' }
-              ]}
-              onRemove={() => Promise.resolve()}
-            />
-          }
-        />
-      )}
     </Routes>
   )
 }
