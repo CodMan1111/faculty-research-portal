@@ -31,6 +31,7 @@ export default function BrowseProjects() {
             }
             setIsLoading(false)
         }
+
         void loadProjects()
 
         return () => {
