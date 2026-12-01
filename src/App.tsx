@@ -9,6 +9,7 @@ import ProjectDetails from './project-details'
 import ProtectedRoute from './protected-routes'
 import UpdatePassword from './update-password'
 import ProjectForm from './project-form'
+import BrowseProjects from './browse-projects'
 
 function App() {
   return (
@@ -22,9 +23,10 @@ function App() {
         <Route path="/dashboard" element={
           <>
           <h1>Dashboard</h1>
-          <Link to="/projects/1">Barriers to Preventive Care in Connecticut</Link>
+          <Link to="/projects">Browse Projects</Link>
           </>
         } />
+        <Route path="/projects" element={<BrowseProjects />} />
         <Route path="/projects/new" element={<ProjectForm />} />
         <Route path="/projects/:projectId/edit" element={<ProjectForm />} />
         <Route path="/projects/:projectId" element={<ProjectDetails />} />

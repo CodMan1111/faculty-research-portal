@@ -25,6 +25,7 @@ export default function PortalLayout() {
           <Link className="portal-brand" to="/dashboard">Faculty Research Portal</Link>
           <nav className="portal-nav" aria-label="Portal navigation">
             <NavLink to="/dashboard" end>Dashboard</NavLink>
+            <NavLink to="/projects">Browse Projects</NavLink>
             <NavLink to="/change-password">Change Password</NavLink>
             <button type="button" onClick={signOut} disabled={isSigningOut}>
               {isSigningOut ? 'Signing out…' : 'Sign out'}

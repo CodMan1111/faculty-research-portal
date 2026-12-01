@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supaClient'
+import { Link } from 'react-router'
 
 type ProjectSummary = {
     id: number
@@ -10,6 +11,7 @@ export default function BrowseProjects() {
     const [projects, setProjects] = useState<ProjectSummary[]>([])
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState('')
+    const [search, setSearch] = useState('')
 
     useEffect(() => {
         let cancelled = false
@@ -35,22 +37,42 @@ export default function BrowseProjects() {
             cancelled = true
         }
     }, [])
-
+    const searchTerm = search.trim().toLowerCase()
+    const visibleProjects = projects.filter((project) =>
+        (project.title ?? '').toLowerCase().includes(searchTerm),
+    )
     return (
         <section>
             <h1>Browse Projects</h1>
-
+            <div className="mb-3">
+                <label className="form-label" htmlFor="project-search">
+                    Search by project title
+                </label>
+                <input
+                    className="form-control"
+                    id="project-search"
+                    type="search"
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                />
+            </div>
             {isLoading ? (
                 <p role="status">Loading projects...</p>
             ) : error ? (
                 <p role="alert">{error}</p>
             ) : projects.length === 0 ? (
                 <p>No projects have been added yet.</p>
+            ) : visibleProjects.length === 0? (
+                <p>No projects match your search.</p>
             ) : (
                 <ul className="list-group">
-                    {projects.map((project) => (
+                    {visibleProjects.map((project) => (
                         <li key={project.id} className="list-group-item">
-                            <h2>{project.title || 'Untitled project'}</h2>
+                           <h2>
+                               <Link to={`/projects/${project.id}`}>
+                                    {project.title || 'Untitled project'}
+                                </Link>
+                           </h2>
                             <p>{project.research_area || 'Research area unspecified'}</p>
                         </li>
                     ))}
