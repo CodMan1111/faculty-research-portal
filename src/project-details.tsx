@@ -9,6 +9,11 @@ type Project = {
     faculty_id: number | string | null
 }
 
+type FacultyContact = {
+    name: string | null
+    email: string | null
+}
+
 type ProjectResult =
     | { status: 'loading' }
     | { status: 'error' }
@@ -27,7 +32,9 @@ function ProjectRecord({ projectId }: { projectId: string }) {
     const [canDelete, setCanDelete] = useState(false)
     const [isDeleting, setIsDeleting] = useState(false)
     const [deleteError, setDeleteError] = useState('')
+    const [facultyContact, setFacultyContact] = useState<FacultyContact | null>(null)
 
+    // Load the project and its creator's contact details.
     useEffect(() => {
         let cancelled = false
 
@@ -50,20 +57,28 @@ function ProjectRecord({ projectId }: { projectId: string }) {
             } else if (data) {
                 setResult({ status: 'ready', project: data })
 
-                if (data.faculty_id === null) return
+                if (data.faculty_id !== null) {
+                    const { data: faculty } = await supabase
+                        .from('Profiles')
+                        .select('name, email')
+                        .eq('id', data.faculty_id)
+                        .maybeSingle()
+
+                    if (!cancelled && faculty) setFacultyContact(faculty)
+                }
 
                 const { data: { user }, error: authError } = await supabase.auth.getUser()
                 if (cancelled || authError || !user) return
 
                 const { data: profile, error: profileError } = await supabase
                     .from('Profiles')
-                    .select('id')
-                    .eq('id', data.faculty_id)
+                    .select('id, role')
                     .eq('user_id', user.id)
-                    .eq('role', 'faculty')
                     .maybeSingle()
 
-                if (!cancelled && !profileError) setCanDelete(Boolean(profile))
+                if (!cancelled && !profileError && profile && data.faculty_id !== null && profile.role === 'faculty' && String(profile.id) === String(data.faculty_id)) {
+                    setCanDelete(true)
+                }
             } else {
                 setResult({ status: 'missing' })
             }
@@ -112,6 +127,18 @@ function ProjectRecord({ projectId }: { projectId: string }) {
                 <>
                     <h1>{result.project.title || 'Untitled project'}</h1>
                     <p>{result.project.research_area || 'Research area unspecified'}</p>
+
+                    {/*Puts in the email of peron who crated project*/}
+                    {facultyContact?.email ? (
+                        <p>
+                            {facultyContact.name && <span>{facultyContact.name}: </span>}
+                            <a href={`mailto:${facultyContact.email}`}>
+                                {facultyContact.email}
+                            </a>
+                        </p>
+                    ) : (
+                        <p>No contact available</p>
+                    )}
 
                     <section className="mt-4" aria-labelledby="description-heading">
                         <h2 id="description-heading">Description</h2>
