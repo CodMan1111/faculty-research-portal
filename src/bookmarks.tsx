@@ -26,51 +26,45 @@ function Bookmarks({ initialBookmarks, onRemove }: BookmarksProps) {
                 current.filter(bookmark => bookmark.id !== id)
             );
         } catch {
-            setError('Unable to remove bookmark. Please try again.');
+            setError('Unable to remove bookmark.');
         } finally {
             setRemoving(false);
         }
     }
 
     return (
-        <main className="container py-5">
-            <div className="card shadow-sm p-4 mx-auto"
-                 style={{ maxWidth: '800px' }}>
+        <main className="portal-page wireframe-page">
+            <h1>My Bookmarks</h1>
 
-                <h1>My Bookmarks</h1>
+            {error && (
+                <div className="alert alert-danger">{error}</div>
+            )}
 
-                {error && (
-                    <div className="alert alert-danger">
-                        {error}
-                    </div>
-                )}
+            {bookmarks.length === 0 ? (
+                <p>You have no bookmarked projects.</p>
+            ) : (
+                <div className="list-group">
+                    {bookmarks.map(bookmark => (
+                        <div
+                            key={bookmark.id}
+                            className="list-group-item d-flex flex-column
+                            flex-sm-row align-items-sm-center
+                            justify-content-between gap-3"
+                        >
+                            <span>{bookmark.title}</span>
 
-                {bookmarks.length === 0 ? (
-                    <p>You have no bookmarked projects.</p>
-                ) : (
-                    <div className="list-group">
-                        {bookmarks.map(bookmark => (
-                            <div
-                                key={bookmark.id}
-                                className="list-group-item d-flex flex-column
-                                flex-sm-row align-items-sm-center
-                                justify-content-between gap-3"
+                            <button
+                                type="button"
+                                className="btn btn-outline-danger"
+                                disabled={removing}
+                                onClick={() => removeBookmark(bookmark.id)}
                             >
-                                <span>{bookmark.title}</span>
-
-                                <button
-                                    type="button"
-                                    className="btn btn-outline-danger"
-                                    disabled={removing}
-                                    onClick={() => removeBookmark(bookmark.id)}
-                                >
-                                    Remove
-                                </button>
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </div>
+                                Remove
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            )}
         </main>
     );
 }

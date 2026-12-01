@@ -52,8 +52,8 @@
     top: 107px;
     height: 26px;
     width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg)
-      rotateY(39deg) scale(0.8);
+    transform: perspective(2000px) rotateZ(300deg)
+      rotateX(40deg) scale(0.8);
   }
 }
 
@@ -254,7 +254,59 @@
   margin: 10px auto;
 }
 
+/* Profile wireframe */
+
+.wireframe-page {
+  min-height: 100svh;
+  width: 100%;
+  padding: 28px 4%;
+  text-align: left;
+  color: #292929;
+  box-sizing: border-box;
+  background: linear-gradient(
+      rgba(238, 238, 238, 0.95),
+      rgba(238, 238, 238, 0.95)
+    ),
+    url('./assets/quinnipaic.jpeg') center / cover;
+}
+
+.wireframe-page h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: #292929;
+}
+
+.profile-description {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.wireframe-page .form-label {
+  font-weight: 500;
+}
+
+.wireframe-page .form-control,
+.wireframe-page .form-select {
+  background-color: transparent;
+  border: 1px solid #aaa;
+}
+
+.wireframe-page .btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+  margin: 0;
+}
+
+.wireframe-page textarea {
+  resize: vertical;
+}
+
 @media (max-width: 575.98px) {
+  .wireframe-page {
+    padding: 20px 16px;
+  }
+
   .portal-page h1 {
     font-size: 28px;
   }

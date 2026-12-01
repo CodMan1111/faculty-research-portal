@@ -23,7 +23,7 @@ function App() {
                     path="/profile-preview"
                     element={
                         <Profile
-                            role="student"
+                            role="faculty"
                             initialProfile={{}}
                             onSave={async () => {
                                 throw new Error('Preview only');

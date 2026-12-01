@@ -4,32 +4,44 @@ type ProfileProps = {
     role: 'student' | 'faculty';
     initialProfile: Record<string, string>;
     onSave: (profile: Record<string, string>) => Promise<void>;
+    departments?: string[];
 };
 
-function Profile({ role, initialProfile, onSave }: ProfileProps) {
+function Profile({
+    role,
+    initialProfile,
+    onSave,
+    departments = []
+}: ProfileProps) {
     const [profile, setProfile] = useState(initialProfile);
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
-    const [saving, setSaving] = useState(false);
 
-    const fields = role === 'student'
+    const fields = role === 'faculty'
         ? [
+            { name: 'name', label: 'Full Name' },
+            { name: 'department', label: 'Department' },
+            { name: 'contact', label: 'Contact Information' },
+            { name: 'interests', label: 'Research Interests' },
+            { name: 'expertise', label: 'Skills / Areas of Expertise' },
+            { name: 'publications', label: 'Publications' },
+            { name: 'projects', label: 'Ongoing Projects' },
+            { name: 'collaboration', label: 'Collaboration Interests' }
+        ]
+        : [
             { name: 'name', label: 'Full Name' },
             { name: 'major', label: 'Major / Program' },
             { name: 'academicLevel', label: 'Academic Level' },
             { name: 'interests', label: 'Areas of Interest' },
             { name: 'skills', label: 'Skills' }
-        ]
-        : [
-            { name: 'name', label: 'Full Name' },
-            { name: 'department', label: 'Department / School' },
-            { name: 'contact', label: 'Contact Information' },
-            { name: 'interests', label: 'Research Interests' },
-            { name: 'expertise', label: 'Areas of Expertise' },
-            { name: 'publications', label: 'Publications' },
-            { name: 'projects', label: 'Ongoing Projects' },
-            { name: 'collaboration', label: 'Collaboration Interests' }
         ];
+
+    function updateField(name: string, value: string) {
+        setProfile(current => ({
+            ...current,
+            [name]: value
+        }));
+    }
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -41,64 +53,74 @@ function Profile({ role, initialProfile, onSave }: ProfileProps) {
             return;
         }
 
-        setSaving(true);
-
         try {
             await onSave(profile);
             setMessage('Profile saved successfully.');
         } catch {
-            setError('Unable to save profile. Please try again.');
-        } finally {
-            setSaving(false);
+            setError('Unable to save profile.');
         }
     }
 
     return (
-        <main className="container py-5">
-            <div className="card shadow-sm p-4 mx-auto"
-                 style={{ maxWidth: '800px' }}>
+        <main className="portal-page wireframe-page">
+            <h1>Profile</h1>
 
-                <h1>My Profile</h1>
-                <p>{role === 'faculty' ? 'Faculty' : 'Student'} Profile</p>
+            <p className="profile-description">
+                The screen to tell students and faculty about research
+            </p>
 
-                <form onSubmit={handleSubmit}>
-                    {fields.map(field => (
-                        <div className="mb-3 text-start" key={field.name}>
-                            <label className="form-label"
-                                   htmlFor={field.name}>
-                                {field.label}
-                            </label>
+            <form onSubmit={handleSubmit}>
+                {fields.map(field => (
+                    <div className="mb-3" key={field.name}>
+                        <label
+                            className="form-label"
+                            htmlFor={field.name}
+                        >
+                            {field.label}
+                        </label>
 
+                        {field.name === 'department' ? (
+                            <select
+                                id={field.name}
+                                className="form-select"
+                                value={profile[field.name] || ''}
+                                onChange={e => updateField(field.name, e.target.value)}
+                            >
+                                <option value="">Select department</option>
+
+                                {departments.map(department => (
+                                    <option key={department} value={department}>
+                                        {department}
+                                    </option>
+                                ))}
+                            </select>
+                        ) : field.name === 'interests' ||
+                            field.name === 'collaboration' ? (
+                            <textarea
+                                id={field.name}
+                                className="form-control"
+                                rows={4}
+                                value={profile[field.name] || ''}
+                                onChange={e => updateField(field.name, e.target.value)}
+                            />
+                        ) : (
                             <input
                                 id={field.name}
                                 className="form-control"
                                 value={profile[field.name] || ''}
-                                required={field.name === 'name'}
-                                onChange={e => setProfile({
-                                    ...profile,
-                                    [field.name]: e.target.value
-                                })}
+                                onChange={e => updateField(field.name, e.target.value)}
                             />
-                        </div>
-                    ))}
+                        )}
+                    </div>
+                ))}
 
-                    {error && (
-                        <div className="alert alert-danger">{error}</div>
-                    )}
+                {error && <p className="text-danger">{error}</p>}
+                {message && <p className="text-success">{message}</p>}
 
-                    {message && (
-                        <div className="alert alert-success">{message}</div>
-                    )}
-
-                    <button
-                        className="btn btn-primary"
-                        type="submit"
-                        disabled={saving}
-                    >
-                        {saving ? 'Saving...' : 'Save Profile'}
-                    </button>
-                </form>
-            </div>
+                <button className="btn btn-success" type="submit">
+                    Save
+                </button>
+            </form>
         </main>
     );
 }
