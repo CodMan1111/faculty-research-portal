@@ -8,6 +8,7 @@ import PortalLayout from './portal-layout'
 import ProjectDetails from './project-details'
 import ProtectedRoute from './protected-routes'
 import UpdatePassword from './update-password'
+import ProjectForm from './project-form'
 
 function App() {
   return (
@@ -24,6 +25,8 @@ function App() {
           <Link to="/projects/1">Barriers to Preventive Care in Connecticut</Link>
           </>
         } />
+        <Route path="/projects/new" element={<ProjectForm />} />
+        <Route path="/projects/:projectId/edit" element={<ProjectForm />} />
         <Route path="/projects/:projectId" element={<ProjectDetails />} />
         <Route path="/change-password" element={<ChangePassword />} />
       </Route>
