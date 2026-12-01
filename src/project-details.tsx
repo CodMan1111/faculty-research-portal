@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { supabase } from './supaClient'
 
 type Project = {
     title: string | null
     description: string | null
     research_area: string | null
+    faculty_id: number | string | null
 }
 
 type ProjectResult =
@@ -21,7 +22,11 @@ export default function ProjectDetails() {
 }
 
 function ProjectRecord({ projectId }: { projectId: string }) {
+    const navigate = useNavigate()
     const [result, setResult] = useState<ProjectResult>({ status: 'loading' })
+    const [canDelete, setCanDelete] = useState(false)
+    const [isDeleting, setIsDeleting] = useState(false)
+    const [deleteError, setDeleteError] = useState('')
 
     useEffect(() => {
         let cancelled = false
@@ -34,7 +39,7 @@ function ProjectRecord({ projectId }: { projectId: string }) {
 
             const { data, error } = await supabase
                 .from('Projects')
-                .select('title, description, research_area')
+                .select('title, description, research_area, faculty_id')
                 .eq('id', projectId)
                 .maybeSingle()
 
@@ -44,6 +49,21 @@ function ProjectRecord({ projectId }: { projectId: string }) {
                 setResult({ status: 'error' })
             } else if (data) {
                 setResult({ status: 'ready', project: data })
+
+                if (data.faculty_id === null) return
+
+                const { data: { user }, error: authError } = await supabase.auth.getUser()
+                if (cancelled || authError || !user) return
+
+                const { data: profile, error: profileError } = await supabase
+                    .from('Profiles')
+                    .select('id')
+                    .eq('id', data.faculty_id)
+                    .eq('user_id', user.id)
+                    .eq('role', 'faculty')
+                    .maybeSingle()
+
+                if (!cancelled && !profileError) setCanDelete(Boolean(profile))
             } else {
                 setResult({ status: 'missing' })
             }
@@ -55,6 +75,30 @@ function ProjectRecord({ projectId }: { projectId: string }) {
             cancelled = true
         }
     }, [projectId])
+
+    async function deleteProject() {
+        if (!canDelete || isDeleting || result.status !== 'ready') return
+        if (!window.confirm('Permanently delete this project?')) return
+
+        setIsDeleting(true)
+        setDeleteError('')
+
+        const { data, error } = await supabase
+            .from('Projects')
+            .delete()
+            .eq('id', projectId)
+            .eq('faculty_id', result.project.faculty_id)
+            .select('id')
+            .maybeSingle()
+
+        if (error || !data) {
+            setDeleteError('Could not delete this project. It may have already been removed, your access may have changed, or the project may have linked records.')
+            setIsDeleting(false)
+            return
+        }
+
+        navigate('/projects', { replace: true })
+    }
 
     return (
         <article>
@@ -73,6 +117,18 @@ function ProjectRecord({ projectId }: { projectId: string }) {
                         <h2 id="description-heading">Description</h2>
                         <p>{result.project.description || 'No description available.'}</p>
                     </section>
+
+                    {canDelete && (
+                        <button
+                            className="btn btn-outline-danger mt-4"
+                            type="button"
+                            onClick={deleteProject}
+                            disabled={isDeleting}
+                        >
+                            {isDeleting ? 'Deleting…' : 'Delete project'}
+                        </button>
+                    )}
+                    {deleteError && <p role="alert">{deleteError}</p>}
                 </>
             )}
         </article>
