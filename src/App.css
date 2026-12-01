@@ -309,6 +309,16 @@
   text-align: center;
 }
 
+.portal-nav .portal-create-project {
+  background: #f2c75c;
+  color: #10264a;
+  font-weight: 700;
+}
+
+.portal-nav .portal-create-project:hover,
+.portal-nav .portal-create-project[aria-current='page'] {
+  background: #ffe093;
+}
 
 /* Responsive styling */
 
